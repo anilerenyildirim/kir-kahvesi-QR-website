@@ -1,0 +1,74 @@
+/* ============================================================
+   SİTE YÜZEYİ TOKENLARI  —  /
+   ------------------------------------------------------------
+   Bu dosya SADECE site.css tarafından import edilir.
+   Menü yüzeyi bu tokenları hiç görmez.
+
+   His: Büyük Atatürk Parkı'nın içinde, ahşap teras, gün ışığı.
+   Turuncu SADECE küçük vurgularda (CTA, ikon) — marka bağı
+   kopmasın ama site turuncuya boğulmasın.
+   ============================================================ */
+
+@theme static {
+  /* ---- zeminler ---- */
+  --color-site-bg: #faf6ef; /* kırık beyaz / kum */
+  --color-site-bg-alt: #f2eadd; /* dönüşümlü bölüm zemini */
+  --color-site-card: #ffffff;
+  --color-site-line: #e6dccb;
+
+  /* ---- metin ---- */
+  /* Kontrast (WCAG AA) — bg #FAF6EF üzerinde:
+     ink   → 14.6:1   ·  muted → 5.5:1
+     wood  →  8.6:1   ·  park  → 5.7:1   ·  ember → 4.8:1       */
+  --color-site-ink: #2a211c;
+  --color-site-muted: #6f625a;
+
+  /* ---- marka / doğa ---- */
+  --color-site-wood: #6b3a2e; /* logodaki el-çizimi mürekkep tonu */
+  --color-site-wood-soft: #8c5a46;
+  --color-site-park: #3f6b45; /* park yeşili aksan */
+
+  /* ---- CTA ---- */
+  /* Turuncu burada KISITLI kullanılır. Beyaz metinle 5.2:1. */
+  --color-site-ember: #c2410c;
+  --color-site-on-ember: #ffffff;
+
+  /* ---- tipografi ---- */
+  /* Sıcak serif başlık — menü yüzeyindeki Oswald ile karışmaz.
+     latin + latin-ext İKİSİ de yüklenir (Türkçe zorunluluğu).   */
+  --font-site-display: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif;
+  --font-site-body: 'Inter Variable', 'Inter Fallback', system-ui, 'Segoe UI', sans-serif;
+
+  /* ---- biçim ---- */
+  --radius-site-card: 18px;
+  --radius-site-pill: 999px;
+  --shadow-site-soft: 0 1px 2px rgba(42, 33, 28, 0.05), 0 8px 24px rgba(42, 33, 28, 0.07);
+  --shadow-site-lift: 0 2px 4px rgba(42, 33, 28, 0.06), 0 16px 40px rgba(42, 33, 28, 0.12);
+  --ease-site-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   METRİK EŞLEŞTİRİLMİŞ YEDEK FONTLAR
+   size-adjust değerleri tarayıcıda ölçüldü (canvas measureText):
+     Inter    ÷ Arial   = 104.63%
+     Fraunces ÷ Georgia = 105.20%
+   Yedek font web font ile aynı yeri kaplar → font gelince
+   satır sarmaları değişmez, düzen kaymaz.
+   ============================================================ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 104.63%;
+  ascent-override: 90%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  size-adjust: 105.2%;
+  ascent-override: 93.7%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}

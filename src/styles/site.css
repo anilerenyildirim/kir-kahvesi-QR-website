@@ -1,0 +1,353 @@
+/* ============================================================
+   SİTE BUNDLE KÖKÜ  —  yalnız SiteLayout.astro import eder
+   ------------------------------------------------------------
+   `source(none)` + açık `@source`: Tailwind SADECE site
+   dosyalarını tarar. Menü yüzeyinin utility'leri buraya sızmaz,
+   bu bundle da /menu'ye sızmaz.
+   ============================================================ */
+
+@import 'tailwindcss' source(none);
+@import './tokens-site.css';
+@import './base.css';
+
+@source '../layouts/SiteLayout.astro';
+@source '../pages/index.astro';
+@source '../pages/404.astro';
+@source '../components/site';
+@source '../components/seo';
+
+@layer base {
+  [data-surface='site'] {
+    background-color: var(--color-site-bg);
+    color: var(--color-site-ink);
+    font-family: var(--font-site-body);
+    line-height: 1.6;
+  }
+
+  [data-surface='site'] :where(a, button, input):focus-visible {
+    outline: 2px solid var(--color-site-ember);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ---------- doku ---------- */
+  /* Çok hafif kağıt grain. Brief: opacity ≤ 0.06, ağır tekstür yasak.
+     Animasyon yok → reduced-motion'da ayrı hale gerek yok. */
+  .site-grain {
+    position: relative;
+  }
+  .site-grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- üst bar ---------- */
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background-color: color-mix(in srgb, var(--color-site-bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-site-line);
+  }
+
+  /* Logo beyaz zeminli. multiply krem zeminde beyazı eritir,
+     kahverengi mürekkep kalır. Arka plan silme YOK. */
+  .site-logo img {
+    mix-blend-mode: multiply;
+    height: auto;
+  }
+
+  /* ---------- butonlar ---------- */
+  .site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px; /* tap target ≥ 44px */
+    padding-inline: 1.125rem;
+    border-radius: var(--radius-site-pill);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.2s var(--ease-site-out),
+      border-color 0.2s var(--ease-site-out),
+      color 0.2s var(--ease-site-out);
+  }
+  .site-btn--lg {
+    height: 50px;
+    padding-inline: 1.5rem;
+  }
+  .site-btn--solid {
+    background-color: var(--color-site-ember);
+    color: var(--color-site-on-ember);
+  }
+  .site-btn--solid:hover {
+    background-color: color-mix(in srgb, var(--color-site-ember) 88%, #000);
+  }
+  .site-btn--ghost {
+    border-color: var(--color-site-line);
+    background-color: var(--color-site-card);
+    color: var(--color-site-ink);
+  }
+  .site-btn--ghost:hover {
+    border-color: var(--color-site-wood-soft);
+  }
+  .site-btn--onDark {
+    border-color: rgb(255 255 255 / 0.5);
+    color: #fff;
+    backdrop-filter: blur(4px);
+  }
+  .site-btn--onDark:hover {
+    background-color: rgb(255 255 255 / 0.14);
+  }
+
+  .site-link {
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 500;
+    color: var(--color-site-ember);
+  }
+  .site-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- hero ---------- */
+  .site-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(86svh, 760px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .site-hero__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    /* Hareketli hal: çok yavaş yakınlaşma. Reduced-motion'da kapalı. */
+    animation: site-hero-zoom 18s var(--ease-site-out) forwards;
+  }
+
+  .site-hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      rgb(20 12 8 / 0.86) 0%,
+      rgb(20 12 8 / 0.55) 38%,
+      rgb(20 12 8 / 0.15) 70%,
+      rgb(20 12 8 / 0.28) 100%
+    );
+  }
+
+  .site-hero__body {
+    position: relative;
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 3rem 1.25rem 3.5rem;
+    color: #fff;
+  }
+
+  .site-hero__eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .site-hero__title {
+    margin-top: 0.75rem;
+    max-width: 16ch;
+    font-family: var(--font-site-display);
+    font-size: clamp(2.25rem, 7vw, 4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .site-hero__sub {
+    margin-top: 1rem;
+    max-width: 42ch;
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .site-hero__proof {
+    margin-top: 1.75rem;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .site-hero__proof span {
+    color: #f6b23e;
+    margin-right: 0.25rem;
+  }
+
+  /* ---------- bölümler ---------- */
+  .site-section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .site-section--alt {
+    background-color: var(--color-site-bg-alt);
+  }
+
+  .site-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-site-park);
+  }
+
+  .site-h2 {
+    font-family: var(--font-site-display);
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-site-wood);
+    text-wrap: balance;
+  }
+
+  /* ---------- kartlar ---------- */
+  .site-card {
+    overflow: hidden;
+    border-radius: var(--radius-site-card);
+    background-color: var(--color-site-card);
+    border: 1px solid var(--color-site-line);
+    box-shadow: var(--shadow-site-soft);
+    transition:
+      transform 0.28s var(--ease-site-out),
+      box-shadow 0.28s var(--ease-site-out);
+  }
+  .site-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-site-lift);
+  }
+
+  .site-card__frame {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  /* astro:assets <Picture> bir <picture> sarmalayıcı üretir. Sarmalayıcının
+     yüksekliği auto kaldığı sürece içindeki img'in `height: 100%`'i
+     çözülmez → object-fit: cover devre dışı kalır ve görsel çerçeveyi
+     taşırır. Sarmalayıcı da çerçeveyi doldurmalı. */
+  .site-card__frame > picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .site-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-site-out);
+  }
+  .site-card:hover .site-card__img {
+    transform: scale(1.045);
+  }
+
+  .site-card__title {
+    font-family: var(--font-site-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-site-wood);
+  }
+
+  /* ---------- panel & bilgi ---------- */
+  .site-panel {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: var(--radius-site-card);
+    background-color: var(--color-site-card);
+    border: 1px solid var(--color-site-line);
+    box-shadow: var(--shadow-site-soft);
+  }
+
+  .site-info {
+    padding: 1.25rem 1.375rem;
+    border-radius: var(--radius-site-card);
+    background-color: var(--color-site-card);
+    border: 1px solid var(--color-site-line);
+  }
+  .site-info__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-site-muted);
+  }
+
+  .site-footer {
+    background-color: var(--color-site-bg);
+    border-top: 1px solid var(--color-site-line);
+  }
+}
+
+/* ============================================================
+   BÖLÜM BELİRMESİ
+   VARSAYILAN = GÖRÜNÜR. Gizleyen sınıfı script ekler ve yalnız
+   hareket izinliyse (src/scripts/reveal.ts). JS kapalıysa veya
+   reduced-motion açıksa buraya hiç girilmez.
+   ============================================================ */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-site-out),
+    transform 0.6s var(--ease-site-out);
+}
+.js-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes site-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* ============================================================
+   HAREKETİ AZALT — kasıtlı statik tasarım
+   Kör `animation: none` yok; her bileşenin son hali tanımlı:
+   · hero görseli son kadrajında durur (yakınlaşma yok)
+   · kartlar yükselmez, görsel zoom'lamaz — yalnız kenarlık değişir
+   · reveal script'i zaten hiç çalışmaz
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .site-hero__img {
+    animation: none;
+  }
+
+  .site-card,
+  .site-card__img,
+  .site-btn {
+    transition: none;
+  }
+  .site-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-site-soft);
+    border-color: var(--color-site-wood-soft);
+  }
+  .site-card:hover .site-card__img {
+    transform: none;
+  }
+}

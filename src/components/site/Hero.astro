@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import tatli from '../../assets/tatli.webp';
+import { site } from '../../data/site';
+---
+
+<section class="site-hero">
+  {/* Elimizdeki en yüksek çözünürlüklü görsel (1440×1800) → upscale yok.
+      LCP elemanı: eager + yüksek öncelik, lazy DEĞİL. */}
+  <Picture
+    src={tatli}
+    formats={['avif', 'webp']}
+    widths={[540, 768, 1080, 1440]}
+    sizes="100vw"
+    alt="Kır Kahvesi'nde çilekli magnolia ve demli çay, arkada Büyük Atatürk Parkı"
+    class="site-hero__img"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="site-hero__veil"></div>
+
+  <div class="site-hero__body">
+    <p class="site-hero__eyebrow">{site.hero.eyebrow}</p>
+    <h1 class="site-hero__title">{site.hero.title}</h1>
+    <p class="site-hero__sub">{site.hero.subtitle}</p>
+
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a href={site.hero.primaryCta.href} class="site-btn site-btn--solid site-btn--lg">
+        {site.hero.primaryCta.label}
+      </a>
+      <a href={site.hero.secondaryCta.href} class="site-btn site-btn--onDark site-btn--lg">
+        {site.hero.secondaryCta.label}
+      </a>
+    </div>
+
+    {
+      /* TEYİT: Google puanı zamanla değişir. Kapatmak için
+         site.ts → google.showRating = false */
+      site.google.showRating && (
+        <p class="site-hero__proof num">
+          <span aria-hidden="true">★</span>
+          {site.google.rating.toFixed(1)} · {site.google.reviewCount} Google yorumu
+        </p>
+      )
+    }
+  </div>
+</section>

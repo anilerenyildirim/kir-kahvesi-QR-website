@@ -1,0 +1,7 @@
+# KALDIRILACAK: Lansmana kadar arama motorlarına kapalı.
+# Fiyatlar teyit edilip yayına çıkınca AŞAĞIDAKİ Disallow satırı silinecek
+# ve src/data/site.ts içindeki `noindex: true` false yapılacak. İKİSİ BİRLİKTE.
+User-agent: *
+Disallow: /
+
+Sitemap: https://kirkahvesi.onlinemenu-qr.com/sitemap-index.xml

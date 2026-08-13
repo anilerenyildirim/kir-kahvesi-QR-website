@@ -1,0 +1,57 @@
+---
+/* ============================================================
+   TABAN İSKELET — yüzeyden bağımsız
+   ------------------------------------------------------------
+   BURADA FONT YOK, TEMA CSS'İ YOK, GÖRSEL YOK.
+   Her yüzey kendi fontunu ve stil kökünü kendi layout'unda
+   import eder. Bu sayede /menu'nün network payload'ı site
+   yüzeyinden tamamen bağımsız kalır.
+   ============================================================ */
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** <body data-surface> — tema scope'unu kurar. */
+  surface: 'menu' | 'site';
+  /** Kanonik yol, ör. "/menu". */
+  path: string;
+}
+
+const { title, description, surface, path } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {/* KALDIRILACAK: fiyatlar teyit edilip yayına çıkınca site.noindex=false
+        yapılacak ve public/robots.txt içindeki Disallow satırı silinecek. */}
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kır Kahvesi — parkta ahşap terasta ızgara tabağı" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <slot name="head" />
+  </head>
+  <body data-surface={surface}>
+    <slot />
+  </body>
+</html>

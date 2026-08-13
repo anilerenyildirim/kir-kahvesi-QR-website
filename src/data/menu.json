@@ -1,0 +1,2435 @@
+{
+  "version": 2,
+  "updatedAt": "2026-08-13T00:00:00Z",
+  "currency": "TRY",
+  "groups": [
+    {
+      "id": "kahvalti",
+      "name": "Kahvaltı",
+      "order": 10
+    },
+    {
+      "id": "aperatifler",
+      "name": "Aperatifler",
+      "order": 20
+    },
+    {
+      "id": "ana-yemekler",
+      "name": "Ana Yemekler",
+      "order": 30
+    },
+    {
+      "id": "salata-wrap",
+      "name": "Salata & Wrap",
+      "order": 40
+    },
+    {
+      "id": "tatli-cerez",
+      "name": "Tatlı & Çerez",
+      "order": 50
+    },
+    {
+      "id": "sicak-icecekler",
+      "name": "Sıcak İçecekler",
+      "order": 60
+    },
+    {
+      "id": "soguk-icecekler",
+      "name": "Soğuk İçecekler",
+      "order": 70
+    }
+  ],
+  "categories": [
+    {
+      "id": "kahvalti-tabaklari",
+      "groupId": "kahvalti",
+      "name": "Kahvaltı Tabakları",
+      "order": 110,
+      "isActive": true,
+      "note": "Serpme kahvaltı kişi başı servis edilir, minimum 2 kişilik hazırlanır. Tek kişi olarak hazırlanmaz.",
+      "image": null,
+      "items": [
+        {
+          "id": "kahvalti-tabaklari-kir-klasik-kahvalti",
+          "name": "Kır Klasik Kahvaltı (1 Kişilik)",
+          "description": "Beyaz peynir, kaşar peyniri, topi peyniri, siyah zeytin, yeşil zeytin, bal, reçel, köy tereyağı, dana jambon, dana salam, söğüş domates, salatalık, maydanoz, roka, sigara böreği, patates kızartması, haşlanmış yumurta (2 bardak çay)",
+          "price": 400,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-tabaklari-kir-serpme-kahvalti",
+          "name": "Kır Serpme Kahvaltı (Kişi Başı)",
+          "description": "Beyaz peynir, kaşar peynir, topi peynir, burgu peynir, çeçil peynir, siyah zeytin, yeşil zeytin, manda kaymağı, köy tereyağı, bal, reçel, tahin-pekmez, nutella, acuka ezme sos, zeytin salatası, dana jambon, dana salam, söğüş domates, söğüş salatalık, roka-maydanoz, kuru kayısı, kuru incir, kokteyl sosis kızartma, sigara böreği, patates kızartması, dana sucuk ızgara, hellim ızgara peyniri, sahanda yumurta veya menemen, simit, termos çay",
+          "price": 500,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "omletler",
+      "groupId": "kahvalti",
+      "name": "Omletler",
+      "order": 120,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "omletler-sade",
+          "name": "Sade",
+          "description": null,
+          "price": 180,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-sebzeli",
+          "name": "Sebzeli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-mantarli",
+          "name": "Mantarlı",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-beyaz-peynirli",
+          "name": "Beyaz Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-kasarli",
+          "name": "Kaşarlı",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-sucuklu",
+          "name": "Sucuklu",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-pastirmali",
+          "name": "Pastırmalı",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-sosisli",
+          "name": "Sosisli",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-patatesli",
+          "name": "Patatesli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "omletler-karisik",
+          "name": "Karışık",
+          "description": null,
+          "price": 300,
+          "isActive": true,
+          "order": 100,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "menemenler",
+      "groupId": "kahvalti",
+      "name": "Menemenler",
+      "order": 130,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "menemenler-klasik",
+          "name": "Klasik",
+          "description": null,
+          "price": 240,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-kasar-peynirli",
+          "name": "Kaşar Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-beyaz-peynirli",
+          "name": "Beyaz Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-sosisli",
+          "name": "Sosisli",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-pastirmali",
+          "name": "Pastırmalı",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-sucuklu",
+          "name": "Sucuklu",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "menemenler-kavurmali",
+          "name": "Kavurmalı",
+          "description": null,
+          "price": 320,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "sahanda-yumurtalar",
+      "groupId": "kahvalti",
+      "name": "Sahanda Yumurtalar",
+      "order": 140,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "sahanda-yumurtalar-sade",
+          "name": "Sade (2 Göz)",
+          "description": null,
+          "price": 180,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-sucuklu",
+          "name": "Sucuklu",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-kavurmali",
+          "name": "Kavurmalı",
+          "description": null,
+          "price": 320,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-pastirmali",
+          "name": "Pastırmalı",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-beyaz-peynirli",
+          "name": "Beyaz Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-kasarli",
+          "name": "Kaşarlı",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "sahanda-yumurtalar-sosisli",
+          "name": "Sosisli",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "kahvalti-sarkuteri",
+      "groupId": "kahvalti",
+      "name": "Kahvaltı Şarküteri",
+      "order": 150,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "kahvalti-sarkuteri-mihlama",
+          "name": "Mıhlama",
+          "description": null,
+          "price": 350,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-bal",
+          "name": "Bal",
+          "description": null,
+          "price": 60,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-manda-kaymagi",
+          "name": "Manda Kaymağı",
+          "description": null,
+          "price": 120,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-koy-tereyagi",
+          "name": "Köy Tereyağı",
+          "description": null,
+          "price": 60,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-sogus-domates-salatalik",
+          "name": "Söğüş Domates-Salatalık",
+          "description": null,
+          "price": 180,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-siyah-yesil-zeytin",
+          "name": "Siyah-Yeşil Zeytin",
+          "description": null,
+          "price": 60,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-beyaz-peynir",
+          "name": "Beyaz Peynir",
+          "description": null,
+          "price": 120,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-kasar-peyniri",
+          "name": "Kaşar Peyniri",
+          "description": null,
+          "price": 120,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-hellim-izgara",
+          "name": "Hellim Izgara",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-simit-kasar",
+          "name": "Simit & Kaşar",
+          "description": null,
+          "price": 120,
+          "isActive": true,
+          "order": 100,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-roka-maydanoz-tabagi",
+          "name": "Roka-Maydanoz Tabağı",
+          "description": null,
+          "price": 60,
+          "isActive": true,
+          "order": 110,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahvalti-sarkuteri-nutella",
+          "name": "Nutella",
+          "description": null,
+          "price": 60,
+          "isActive": true,
+          "order": 120,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "tost-cesitleri",
+      "groupId": "aperatifler",
+      "name": "Tost Çeşitleri",
+      "order": 210,
+      "isActive": true,
+      "note": "Tost tabakları domates, salatalık, patates kızartma ile servis edilir.",
+      "image": null,
+      "items": [
+        {
+          "id": "tost-cesitleri-beyaz-peynirli-jumbo",
+          "name": "Beyaz Peynirli Jumbo",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tost-cesitleri-kasarli-jumbo",
+          "name": "Kaşarlı Jumbo",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tost-cesitleri-karisik-jumbo",
+          "name": "Karışık Jumbo",
+          "description": "Sucuk, kaşar",
+          "price": 280,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tost-cesitleri-kavurmali-jumbo",
+          "name": "Kavurmalı Jumbo",
+          "description": null,
+          "price": 320,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tost-cesitleri-kavurmali-kasarli-jumbo",
+          "name": "Kavurmalı Kaşarlı Jumbo",
+          "description": null,
+          "price": 320,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "gozlemeler",
+      "groupId": "aperatifler",
+      "name": "Gözlemeler",
+      "order": 220,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "gozlemeler-beyaz-peynirli",
+          "name": "Beyaz Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-kasar-peynirli",
+          "name": "Kaşar Peynirli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-patatesli",
+          "name": "Patatesli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-sebzeli",
+          "name": "Sebzeli",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-patatesli-kasarli",
+          "name": "Patatesli-Kaşarlı",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-kavurmali-kasarli",
+          "name": "Kavurmalı-Kaşarlı",
+          "description": null,
+          "price": 360,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "gozlemeler-kiymali-kasarli",
+          "name": "Kıymalı-Kaşarlı",
+          "description": null,
+          "price": 360,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "burgerler",
+      "groupId": "aperatifler",
+      "name": "Burgerler",
+      "order": 230,
+      "isActive": true,
+      "note": "Hamburger eti kendi imalatımızdır. Karamelize soğan ve chef özel sos ile servis edilir.",
+      "image": null,
+      "items": [
+        {
+          "id": "burgerler-kirburger",
+          "name": "Kırburger",
+          "description": null,
+          "price": 520,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "burgerler-cheeseburger",
+          "name": "Cheeseburger",
+          "description": null,
+          "price": 560,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "burgerler-mexicanburger",
+          "name": "Mexicanburger",
+          "description": null,
+          "price": 560,
+          "isActive": true,
+          "order": 30,
+          "tags": [
+            "acili"
+          ],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "atistirmaliklar",
+      "groupId": "aperatifler",
+      "name": "Atıştırmalıklar",
+      "order": 240,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "atistirmaliklar-elma-dilim-patates",
+          "name": "Elma Dilim Patates",
+          "description": null,
+          "price": 220,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-parmak-patates",
+          "name": "Parmak Patates",
+          "description": null,
+          "price": 220,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-sigara-boregi",
+          "name": "Sigara Böreği (6 Adet)",
+          "description": null,
+          "price": 260,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-pacanga-boregi",
+          "name": "Paçanga Böreği (1 Adet)",
+          "description": null,
+          "price": 360,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-citir-tavuk",
+          "name": "Çıtır Tavuk (8 Parça, 180 gr)",
+          "description": null,
+          "price": 360,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-sosis-sepeti",
+          "name": "Sosis Sepeti (Kokteyl, 8 Adet)",
+          "description": null,
+          "price": 360,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-dana-sucuk-izgara",
+          "name": "Dana Sucuk Izgara",
+          "description": null,
+          "price": 480,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-combo-sepeti",
+          "name": "Combo Sepeti",
+          "description": "Dana sosis, çıtır tavuk, soğan halkası, patates kroket, sigara böreği, patates kızartma",
+          "price": 400,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "atistirmaliklar-gunun-corbasi",
+          "name": "Günün Çorbası",
+          "description": "Şeften bilgi alınız",
+          "price": 180,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "izgaralar",
+      "groupId": "ana-yemekler",
+      "name": "Izgaralar",
+      "order": 310,
+      "isActive": true,
+      "note": "Etlerimiz yerli besi süt danası ve çiftlik tavuğudur.",
+      "image": null,
+      "items": [
+        {
+          "id": "izgaralar-kir-koftesi-special",
+          "name": "Kır Köftesi Special",
+          "description": null,
+          "price": 480,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "izgaralar-tavuk-sis",
+          "name": "Tavuk Şiş",
+          "description": null,
+          "price": 420,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "izgaralar-tavuk-bonfile-izgara",
+          "name": "Tavuk Bonfile Izgara",
+          "description": null,
+          "price": 420,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "izgaralar-et-sis",
+          "name": "Et Şiş",
+          "description": null,
+          "price": 620,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "izgaralar-et-bonfile-izgara",
+          "name": "Et Bonfile Izgara",
+          "description": null,
+          "price": 820,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "tava-yemekleri",
+      "groupId": "ana-yemekler",
+      "name": "Tava Yemekleri",
+      "order": 320,
+      "isActive": true,
+      "note": "Etlerimiz yerli besi süt danası ve çiftlik tavuğudur.",
+      "image": null,
+      "items": [
+        {
+          "id": "tava-yemekleri-wiener-schnitzel",
+          "name": "Wiener Schnitzel",
+          "description": null,
+          "price": 460,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tava-yemekleri-kori-soslu-tavuk",
+          "name": "Köri Soslu Tavuk",
+          "description": null,
+          "price": 460,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tava-yemekleri-barbeku-soslu-tavuk",
+          "name": "Barbekü Soslu Tavuk",
+          "description": null,
+          "price": 460,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tava-yemekleri-soya-soslu-tavuk",
+          "name": "Soya Soslu Tavuk",
+          "description": null,
+          "price": 460,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tava-yemekleri-coban-kavurma",
+          "name": "Çoban Kavurma (Kuzu Eti)",
+          "description": null,
+          "price": 520,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "fajitalar",
+      "groupId": "ana-yemekler",
+      "name": "Fajitalar",
+      "order": 330,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "fajitalar-tavuk-fajita",
+          "name": "Tavuk Fajita",
+          "description": null,
+          "price": 640,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "fajitalar-et-fajita",
+          "name": "Et Fajita",
+          "description": null,
+          "price": 880,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "fajitalar-combo-fajita",
+          "name": "Combo Fajita",
+          "description": null,
+          "price": 880,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "pizzalar",
+      "groupId": "ana-yemekler",
+      "name": "Pizzalar",
+      "order": 340,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "pizzalar-margeretta",
+          "name": "Margeretta",
+          "description": "Mozerella peyniri",
+          "price": 400,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "pizzalar-dream-pizza",
+          "name": "Dream Pizza",
+          "description": "Kıyma, mantar, mısır, zeytin, özel sos ile",
+          "price": 480,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "pizzalar-king-pizza",
+          "name": "King Pizza",
+          "description": "Salam, sucuk, sosis, mantar",
+          "price": 480,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "pizzalar-vejeteryan-pizza",
+          "name": "Vejeteryan Pizza",
+          "description": "Domates, yeşil biber, mantar, mısır, parmesan peyniri",
+          "price": 440,
+          "isActive": true,
+          "order": 40,
+          "tags": [
+            "vejeteryan"
+          ],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "pizzalar-kavurmali-pizza",
+          "name": "Kavurmalı Pizza",
+          "description": "Kavurma, biber, mısır, siyah zeytin",
+          "price": 600,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "pizzalar-pastirmali-pizza",
+          "name": "Pastırmalı Pizza",
+          "description": "Pastırma, biber, mısır, mantar",
+          "price": 600,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "makarnalar",
+      "groupId": "ana-yemekler",
+      "name": "Makarnalar",
+      "order": 350,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "makarnalar-spagetti-napoliten",
+          "name": "Spagetti Napoliten",
+          "description": "Spagetti makarna, napoliten sos, parmesan peynir",
+          "price": 280,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "makarnalar-penne-tavuk",
+          "name": "Penne Tavuk",
+          "description": "Tavuk parçaları, krema, mantar, fesleğen, parmesan peynir",
+          "price": 360,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "makarnalar-spagetti-bolonez",
+          "name": "Spagetti Bolonez",
+          "description": "Antrikot kıyma, parmesan peynir, bolonez sos",
+          "price": 360,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "makarnalar-penne-arabiatta",
+          "name": "Penne Arabiatta",
+          "description": "Penne makarna, az acılı köy domatesi sosu, parmesan peynir",
+          "price": 280,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "makarnalar-ev-mantisi",
+          "name": "Ev Mantısı",
+          "description": "Tereyağı ile servis edilir",
+          "price": 400,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "salatalar",
+      "groupId": "salata-wrap",
+      "name": "Salatalar",
+      "order": 410,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "salatalar-akdeniz-salata",
+          "name": "Akdeniz Salata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "salatalar-sezar-salata",
+          "name": "Sezar Salata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "salatalar-hellim-peynirli-salata",
+          "name": "Hellim Peynirli Salata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "salatalar-ton-balikli-salata",
+          "name": "Ton Balıklı Salata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "salatalar-coban-salata",
+          "name": "Çoban Salata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "wraplar",
+      "groupId": "salata-wrap",
+      "name": "Wraplar",
+      "order": 420,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "wraplar-tavuk-wrap",
+          "name": "Tavuk Wrap",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "wraplar-kofte-wrap",
+          "name": "Köfte Wrap",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "wraplar-et-wrap",
+          "name": "Et Wrap",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "wraplar-combo-wrap",
+          "name": "Combo Wrap",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "wraplar-citir-durum",
+          "name": "Çıtır Dürüm",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "tatlilar-pastalar",
+      "groupId": "tatli-cerez",
+      "name": "Tatlılar-Pastalar",
+      "order": 510,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "tatlilar-pastalar-magnolia",
+          "name": "Magnolia",
+          "description": "Çilekli, muzlu",
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-cikolatali-pasta",
+          "name": "Çikolatalı Pasta",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-tiramisu",
+          "name": "Tiramisu",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-mozaik-pasta",
+          "name": "Mozaik Pasta",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-trilece-karamel",
+          "name": "Trileçe Karamel",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-profiterol",
+          "name": "Profiterol",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-firin-sutlac",
+          "name": "Fırın Sütlaç",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-dondurmali-sufle",
+          "name": "Dondurmalı Sufle",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-hayrabolu-tatlisi",
+          "name": "Hayrabolu Tatlısı",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-san-sebastian-cheesecake",
+          "name": "San Sebastian Cheesecake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 100,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-limonlu-cheesecake",
+          "name": "Limonlu Cheesecake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 110,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "tatlilar-pastalar-frambuazli-cheesecake",
+          "name": "Frambuazlı Cheesecake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 120,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "dondurmalar",
+      "groupId": "tatli-cerez",
+      "name": "Dondurmalar",
+      "order": 520,
+      "isActive": true,
+      "note": "Dondurmalar bardakta servis edilir. Masalara külahta servis yapılmaz.",
+      "image": null,
+      "items": [
+        {
+          "id": "dondurmalar-dondurma",
+          "name": "Dondurma (Top)",
+          "description": "Vanilya, karamel, çikolata, limon, çilek, mavi İtalyan, Antep fıstık, vişneli",
+          "price": 280,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "cerez-meyve",
+      "groupId": "tatli-cerez",
+      "name": "Çerez-Meyve",
+      "order": 530,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "cerez-meyve-karisik-kuruyemis",
+          "name": "Karışık Kuruyemiş",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "cerez-meyve-tuzlu-fistik",
+          "name": "Tuzlu Fıstık",
+          "description": null,
+          "price": 200,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "cerez-meyve-karpuz",
+          "name": "Karpuz",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "cerez-meyve-kavun",
+          "name": "Kavun",
+          "description": null,
+          "price": 280,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "cerez-meyve-karisik-mevsimsel-meyve-tabagi",
+          "name": "Karışık Mevsimsel Meyve Tabağı",
+          "description": null,
+          "price": 400,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "caylar",
+      "groupId": "sicak-icecekler",
+      "name": "Çaylar",
+      "order": 610,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "caylar-demleme-bardak-cay",
+          "name": "Demleme Bardak Çay",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "caylar-demleme-fincan-cay",
+          "name": "Demleme Fincan Çay",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "caylar-oralet",
+          "name": "Oralet",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "bitki-caylari",
+      "groupId": "sicak-icecekler",
+      "name": "Aktardan Bitki Çayları",
+      "order": 620,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "bitki-caylari-adacayi",
+          "name": "Adaçayı",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-kusburnu",
+          "name": "Kuşburnu",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-ihlamur",
+          "name": "Ihlamur",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-rezene",
+          "name": "Rezene",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-papatya",
+          "name": "Papatya",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-kis-cayi",
+          "name": "Kış Çayı",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-yesil-cay",
+          "name": "Yeşil Çay",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-cilek-cayi",
+          "name": "Çilek Çayı",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "bitki-caylari-nane-limon-elma-cayi",
+          "name": "Nane-Limon-Elma Çayı",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "kahveler",
+      "groupId": "sicak-icecekler",
+      "name": "Kahveler",
+      "order": 630,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "kahveler-turk-kahvesi",
+          "name": "Türk Kahvesi",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-dibek-sakizli-turk-kahvesi",
+          "name": "Dibek Sakızlı Türk Kahvesi",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-osmanli-kahvesi",
+          "name": "Osmanlı Kahvesi",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-menengic-kahvesi",
+          "name": "Menengiç Kahvesi",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-americano",
+          "name": "Americano",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-nescafe-sade",
+          "name": "Nescafe Sade",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-nescafe-sutlu",
+          "name": "Nescafe Sütlü",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-filtre-kahve",
+          "name": "Filtre Kahve",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-sutlu-filtre-kahve",
+          "name": "Sütlü Filtre Kahve",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-white-chocolate-mocha",
+          "name": "White Chocolate Mocha",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 100,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-mocha",
+          "name": "Mocha",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 110,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-cafe-latte",
+          "name": "Cafe Latte",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 120,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-cafe-latte-aromali",
+          "name": "Cafe Latte (Aromalı)",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 130,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-balli-tarcinli-latte",
+          "name": "Ballı Tarçınlı Latte",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 140,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-espresso",
+          "name": "Espresso",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 150,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-espresso-double",
+          "name": "Espresso Double",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 160,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-sicak-cikolata",
+          "name": "Sıcak Çikolata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 170,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-sahlep",
+          "name": "Sahlep",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 180,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kahveler-sicak-sut",
+          "name": "Sıcak Süt",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 190,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "soguk-kahveler",
+      "groupId": "soguk-icecekler",
+      "name": "Soğuk Kahveler",
+      "order": 710,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "soguk-kahveler-ice-latte",
+          "name": "Ice Latte",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "soguk-kahveler-ice-latte-karamel",
+          "name": "Ice Latte Karamel",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "soguk-kahveler-ice-mocha",
+          "name": "Ice Mocha",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "soguk-kahveler-ice-americano",
+          "name": "Ice Americano",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "soguk-kahveler-ice-white-mocha",
+          "name": "Ice White Mocha",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "soguk-kahveler-redbull-espresso-mix",
+          "name": "Redbull Espresso Mix",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "mesrubatlar",
+      "groupId": "soguk-icecekler",
+      "name": "Meşrubatlar",
+      "order": 720,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "mesrubatlar-coca-cola",
+          "name": "Coca Cola",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-fanta",
+          "name": "Fanta",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-sprite",
+          "name": "Sprite",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-ice-tea",
+          "name": "Ice Tea",
+          "description": "Şeftali, mango, limon",
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-ayran",
+          "name": "Ayran",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-meyveli-soda",
+          "name": "Meyveli Soda",
+          "description": "Limon, vişne-elma, çilek-karpuz, nar",
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-churchill",
+          "name": "Churchill",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-soda",
+          "name": "Soda",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-redbull",
+          "name": "Redbull",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 90,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "mesrubatlar-su",
+          "name": "Su",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 100,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "meyve-sulari",
+      "groupId": "soguk-icecekler",
+      "name": "Meyve Suları",
+      "order": 730,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "meyve-sulari-ev-yapimi-limonata",
+          "name": "Ev Yapımı Limonata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-cilekli-limonata",
+          "name": "Çilekli Limonata",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-visne-karadut-bogurtlen",
+          "name": "Vişne-Karadut-Böğürtlen",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-balli-muzlu-sut",
+          "name": "Ballı Muzlu Süt",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-taze-sikma-portakal-suyu",
+          "name": "Taze Sıkma Portakal Suyu",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-taze-sikma-elma-suyu",
+          "name": "Taze Sıkma Elma Suyu",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 60,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-taze-sikma-nar-suyu",
+          "name": "Taze Sıkma Nar Suyu",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 70,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "meyve-sulari-karisik-meyve-suyu-kokteyl",
+          "name": "Karışık Meyve Suyu Kokteyl",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 80,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "smoothie",
+      "groupId": "soguk-icecekler",
+      "name": "Smoothie",
+      "order": 740,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "smoothie-cilekli-smoothie",
+          "name": "Çilekli Smoothie",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "smoothie-muzlu-smoothie",
+          "name": "Muzlu Smoothie",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "smoothie-kivili-smoothie",
+          "name": "Kivili Smoothie",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "groupId": "soguk-icecekler",
+      "name": "Frozen",
+      "order": 750,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "frozen-karpuzlu-frozen",
+          "name": "Karpuzlu Frozen",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frozen-cilekli-frozen",
+          "name": "Çilekli Frozen",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frozen-muzlu-frozen",
+          "name": "Muzlu Frozen",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frozen-kivili-frozen",
+          "name": "Kivili Frozen",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "milkshake",
+      "groupId": "soguk-icecekler",
+      "name": "Milkshake",
+      "order": 760,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "milkshake-cilekli-milkshake",
+          "name": "Çilekli Milkshake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "milkshake-muzlu-milkshake",
+          "name": "Muzlu Milkshake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "milkshake-cikolatali-milkshake",
+          "name": "Çikolatalı Milkshake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "milkshake-karamelli-milkshake",
+          "name": "Karamelli Milkshake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "milkshake-oreolu-milkshake",
+          "name": "Oreolu Milkshake",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 50,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "frappe",
+      "groupId": "soguk-icecekler",
+      "name": "Frappe",
+      "order": 770,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "frappe-vanilyali-frappe",
+          "name": "Vanilyalı Frappe",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frappe-cikolatali-frappe",
+          "name": "Çikolatalı Frappe",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frappe-karamelli-frappe",
+          "name": "Karamelli Frappe",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 30,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "frappe-oreolu-frappe",
+          "name": "Oreolu Frappe",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 40,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "kokteyl",
+      "groupId": "soguk-icecekler",
+      "name": "Kokteyl",
+      "order": 780,
+      "isActive": true,
+      "note": null,
+      "image": null,
+      "items": [
+        {
+          "id": "kokteyl-mojito",
+          "name": "Mojito (Alkolsüz)",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 10,
+          "tags": [],
+          "image": null,
+          "variants": []
+        },
+        {
+          "id": "kokteyl-cilekli-mojito",
+          "name": "Çilekli Mojito (Alkolsüz)",
+          "description": null,
+          "price": null,
+          "isActive": true,
+          "order": 20,
+          "tags": [],
+          "image": null,
+          "variants": []
+        }
+      ]
+    }
+  ]
+}

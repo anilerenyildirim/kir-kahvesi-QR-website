@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+---
+
+{/* TEYİT: Şeffaf zeminli logo (SVG/PNG) işletmeden istenecek.
+    Eldeki logo beyaz zeminli → koyu yüzeyde kullanılamıyor.
+    O gelene kadar metin wordmark. Basılı menünün üst bloğunu andırır. */}
+<header class="mx-auto max-w-2xl px-4 pt-8 pb-5 text-center">
+  <p class="text-[0.65rem] tracking-[0.45em] text-menu-accent uppercase">Cafe &amp; Restaurant</p>
+
+  <h1 class="font-menu-display mt-2 text-[2rem] leading-none font-medium tracking-[0.14em] text-menu-ink uppercase">
+    Kır Kahvesi
+  </h1>
+
+  <p class="mt-3 text-[0.8125rem] text-menu-muted">
+    Büyük Atatürk Parkı · Mimaroba
+  </p>
+
+  <a href={`tel:${site.phone.reservationE164}`} class="menu-cta">
+    Rezervasyon · {site.phone.reservation}
+  </a>
+</header>

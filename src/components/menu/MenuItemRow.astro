@@ -1,0 +1,59 @@
+---
+import { formatPrice, tagLabels, type MenuItem } from '../../types/menu';
+import { normalizeTr } from '../../lib/tr';
+
+interface Props {
+  item: MenuItem;
+  /** Arama metnine katılır — kullanıcı "gözleme" arayınca o kategorinin
+      ürünleri çıksın. Ürün adları kategori adını içermiyor
+      (Gözlemeler → "Beyaz Peynirli", "Kaşar Peynirli" …). */
+  categoryName: string;
+  groupName: string;
+}
+
+const { item, categoryName, groupName } = Astro.props;
+
+// Arama metni BUILD zamanında normalize edilir — istemci her tuş vuruşunda
+// 187 ürünü yeniden normalize etmesin, sadece sorguyu normalize etsin.
+const search = normalizeTr(
+  [item.name, item.description ?? '', categoryName, groupName].join(' '),
+);
+---
+
+<li class="menu-row" data-item data-search={search}>
+  <div class="min-w-0 flex-1">
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span class="text-menu-ink">{item.name}</span>
+      {
+        item.tags.map((tag) => (
+          <span class:list={['menu-tag', `menu-tag--${tag}`]}>{tagLabels[tag]}</span>
+        ))
+      }
+    </p>
+
+    {item.description && <p class="mt-1 text-[0.8125rem] leading-snug text-menu-muted">{item.description}</p>}
+
+    {
+      /* Varyantlar — şemada `price` ile birlikte olamaz (Zod kesiyor). */
+      item.variants.length > 0 && (
+        <ul class="mt-2 space-y-1">
+          {item.variants.map((variant) => (
+            <li class="flex items-baseline gap-3 text-[0.8125rem]">
+              <span class="text-menu-muted">{variant.name}</span>
+              <span class="menu-leader" />
+              <span class="num shrink-0 text-menu-ink">{formatPrice(variant.price)}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  {
+    /* price === null → fiyat satırı HİÇ render edilmez.
+       "—" veya "0" yazılmaz. Ürün adı tek başına satırı doldurur. */
+    item.price !== null && (
+      <span class="num shrink-0 self-start font-medium text-menu-accent">{formatPrice(item.price)}</span>
+    )
+  }
+</li>

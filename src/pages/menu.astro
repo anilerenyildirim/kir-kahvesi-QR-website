@@ -1,0 +1,51 @@
+---
+import MenuLayout from '../layouts/MenuLayout.astro';
+import MenuHeader from '../components/menu/MenuHeader.astro';
+import GroupNav from '../components/menu/GroupNav.astro';
+import MenuIndex from '../components/menu/MenuIndex.astro';
+import GroupSection from '../components/menu/GroupSection.astro';
+import JsonLdMenu from '../components/seo/JsonLdMenu.astro';
+import { site } from '../data/site';
+import { getVisibleMenu, countVisibleItems } from '../types/menu';
+
+const groups = getVisibleMenu();
+const itemCount = countVisibleItems(groups);
+---
+
+<MenuLayout title={site.seo.menuTitle} description={site.seo.menuDescription} path="/menu">
+  <JsonLdMenu slot="head" />
+
+  <MenuHeader />
+  <GroupNav groups={groups} itemCount={itemCount} />
+
+  <main class="mx-auto max-w-2xl px-4 pt-6 pb-20">
+    <p class="num mb-4 h-4 text-[0.8125rem] text-menu-accent" role="status" aria-live="polite" data-search-status></p>
+
+    <p class="menu-empty" data-empty hidden>
+      Aradığınız ürün bulunamadı.<br />
+      <span class="text-menu-muted">Farklı bir kelime deneyin.</span>
+    </p>
+
+    <MenuIndex groups={groups} />
+
+    <div class="mt-10 space-y-12">
+      {groups.map((entry) => <GroupSection entry={entry} />)}
+    </div>
+
+    <footer class="mt-16 border-t border-menu-line pt-6 text-center text-[0.8125rem] text-menu-muted">
+      <p class="text-menu-ink">Kahvaltılı ve Yemekli Grup Toplantılarınızda Hizmetinizdeyiz</p>
+      <p class="mt-2">
+        Rezervasyon:
+        <a href={`tel:${site.phone.reservationE164}`} class="text-menu-accent">{site.phone.reservation}</a>
+        ·
+        <a href={`tel:${site.phone.mainE164}`} class="text-menu-accent">{site.phone.main}</a>
+      </p>
+      <p class="mt-3">{site.address.full}</p>
+      <a href="/" class="mt-5 inline-block text-menu-accent underline underline-offset-4">Web sitesi</a>
+    </footer>
+  </main>
+
+  <script>
+    import '../scripts/menu';
+  </script>
+</MenuLayout>

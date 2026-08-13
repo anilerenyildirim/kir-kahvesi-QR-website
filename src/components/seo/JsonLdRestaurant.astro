@@ -1,0 +1,44 @@
+---
+import { site } from '../../data/site';
+import tatli from '../../assets/tatli.webp';
+import yemek from '../../assets/yemek.webp';
+import kahvalti from '../../assets/kahvalti.webp';
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+
+/* KURAL: teyit edilmemiş alan şemaya HİÇ eklenmez.
+   Boş string veya uydurma değer yazılmaz — Google'a yanlış veri gitmez. */
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  url: abs('/'),
+  hasMenu: abs('/menu'),
+  image: [abs(tatli.src), abs(yemek.src), abs(kahvalti.src)],
+  servesCuisine: 'Turkish',
+  priceRange: site.google.priceRange,
+  currenciesAccepted: 'TRY',
+  acceptsReservations: true,
+  inLanguage: 'tr-TR',
+  telephone: site.phone.mainE164,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.district,
+    addressRegion: site.address.city,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  hasMap: site.seo.mapsUrl,
+  sameAs: [site.social.instagram, site.social.facebook, site.social.x],
+};
+
+// TEYİT: Çalışma saatleri bilinmiyor (yalnız kapanış 02:00 görünüyor).
+// site.hours null olduğu sürece `openingHours` EKLENMEZ.
+if (site.hours) jsonLd.openingHours = site.hours;
+
+// `geo` koordinatları elimizde yok → eklenmiyor, uydurulmuyor.
+// Konum için `hasMap` (adres metninden kurulu arama URL'i) yeterli.
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

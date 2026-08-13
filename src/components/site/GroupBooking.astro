@@ -1,0 +1,28 @@
+---
+import { site } from '../../data/site';
+---
+
+<section class="site-section" data-reveal>
+  <div class="mx-auto max-w-4xl px-5">
+    <div class="site-panel">
+      <p class="site-eyebrow">{site.groups.title}</p>
+
+      {/* Basılı menüdeki mesaj — birebir */}
+      <h2 class="site-h2 mt-3">{site.groups.message}</h2>
+
+      <p class="mt-4 max-w-2xl text-site-muted">
+        Kalabalık kahvaltı ve yemek organizasyonlarınız için masalarımızı önceden
+        ayırıyoruz. Kişi sayısını ve saati telefonla iletmeniz yeterli.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={`tel:${site.phone.reservationE164}`} class="site-btn site-btn--solid site-btn--lg">
+          {site.phone.reservation}
+        </a>
+        <a href={`tel:${site.phone.mainE164}`} class="site-btn site-btn--ghost site-btn--lg">
+          {site.phone.main}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

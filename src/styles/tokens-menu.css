@@ -1,0 +1,98 @@
+/* ============================================================
+   MENÜ YÜZEYİ TOKENLARI  —  /menu
+   ------------------------------------------------------------
+   Bu dosya SADECE menu.css tarafından import edilir.
+   Site yüzeyi bu tokenları hiç görmez; isim uzayları ayrıktır
+   (`menu-*` vs `site-*`), böylece bir yüzeydeki değişiklik
+   diğerine matematiksel olarak ulaşamaz.
+
+   `@theme static` → tokenlar kullanım tespitinden bağımsız emit
+   edilir (kardeş proje cafe-leo'daki ev standardı).
+
+   NOT: Değerler LİTERAL, var() köprüsü YOK. Bu sayede Tailwind
+   opaklık kısayolu (text-menu-muted/50) sorunsuz çalışır —
+   cafe-leo'daki `--color-x: var(--y)` gotcha'sı bize bulaşmaz.
+   ============================================================ */
+
+@theme static {
+  /* ---- zeminler ---- */
+  --color-menu-bg: #0b0b0c; /* gerçek koyu, OLED'de de siyah değil */
+  --color-menu-card: #141416; /* hafif yükseltilmiş kart */
+  --color-menu-raise: #1c1c1f; /* kart üstü öğe (arama kutusu, chip) */
+  --color-menu-line: #2a2a2e;
+  --color-menu-line-soft: rgba(247, 247, 245, 0.08);
+
+  /* ---- metin ---- */
+  /* Kontrast (WCAG AA) — dışarıda, güneşte, telefonla okunacak:
+     ink    → bg 18.4:1  · card 17.5:1
+     muted  → bg  7.4:1  · card  7.2:1
+     accent → bg  8.0:1  · card  7.6:1                          */
+  --color-menu-ink: #f7f7f5;
+  --color-menu-muted: #a3a3a8;
+
+  /* ---- aksan ---- */
+  /* Basılı menüdeki turuncu. Metin olarak da zemin olarak da güvenli. */
+  --color-menu-accent: #f28c1f;
+  --color-menu-accent-deep: #c96f10;
+  --color-menu-on-accent: #0b0b0c; /* turuncu zemin üstü metin — 8.0:1 */
+
+  /* ---- etiketler (tags) ---- */
+  /* Etiket renkleri kendi soluk zeminleri üzerinde AA (≥4.5:1) sağlamalı.
+     #e5533d 4.16:1 veriyordu — Lighthouse yakaladı, açıldı. */
+  --color-menu-tag-veg: #6cc98a;
+  --color-menu-tag-hot: #f4705a;
+
+  /* ---- tipografi ---- */
+  /* Başlıklar condensed/geniş harf aralıklı; gövde Inter.
+     latin + latin-ext İKİSİ de yüklenir — Türkçe için zorunlu:
+     İ Ğ ğ Ş ş yalnız latin-ext'te, ı ç ö ü yalnız latin'de.     */
+  --font-menu-display: 'Oswald Variable', 'Oswald Fallback', 'Arial Narrow', sans-serif;
+  --font-menu-body: 'Inter Variable', 'Inter Fallback', system-ui, 'Segoe UI', sans-serif;
+
+  /* ---- biçim ---- */
+  --radius-menu-card: 14px;
+  --radius-menu-pill: 999px;
+  --shadow-menu-lift: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --ease-menu-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   METRİK EŞLEŞTİRİLMİŞ YEDEK FONTLAR
+   ------------------------------------------------------------
+   Font yüklenene kadar yedek font kullanılıyor; genişlikleri
+   farklı olduğu için metin farklı sarıyor ve font gelince düzen
+   kayıyordu (Lighthouse: /menu CLS 0.114'ün TAMAMI "Web font
+   loaded" kaynaklı, İçindekiler kartlarında).
+
+   size-adjust değerleri tarayıcıda ölçüldü: aynı metnin
+   web font / yedek font genişlik oranı (canvas measureText).
+     Inter  ÷ Arial = 104.63%
+     Oswald ÷ Arial =  79.62%
+   Böylece yedek font neredeyse aynı yeri kaplıyor, satır
+   sarmaları değişmiyor → font gelince kayma olmuyor.
+   ============================================================ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 104.63%;
+  ascent-override: 90%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Oswald Fallback';
+  src: local('Arial');
+  size-adjust: 79.62%;
+  ascent-override: 149.87%;
+  descent-override: 36.3%;
+  line-gap-override: 0%;
+}
+
+/* Yapışkan çubuk yüksekliği ÇALIŞMA ANINDA ölçülüp buraya yazılır
+   (src/scripts/menu.ts § ölçüm). scroll-margin-top bundan türer;
+   font yüklenince yükseklik değişebildiği için document.fonts.ready
+   ve resize'da yeniden ölçülür. Buradaki değer yalnız ilk boya içindir. */
+[data-surface='menu'] {
+  --menu-bar-h: 108px;
+}

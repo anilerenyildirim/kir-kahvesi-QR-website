@@ -1,0 +1,73 @@
+---
+import type { VisibleGroup } from '../../types/menu';
+
+interface Props {
+  groups: VisibleGroup[];
+  itemCount: number;
+}
+
+const { groups, itemCount } = Astro.props;
+---
+
+{/* Yapışkan çubuk: arama + 7 ana başlık.
+    30 kategori yerine 7 grup → mobilde neredeyse hiç yatay kaydırma yok. */}
+<div class="menu-bar" data-menu-bar>
+  <div class="mx-auto w-full max-w-2xl px-4 py-2.5">
+    <div class="menu-search">
+      <svg class="size-4 shrink-0 text-menu-muted" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="m13.5 13.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+
+      <label class="sr-only" for="menu-search">Menüde ara</label>
+      <input
+        id="menu-search"
+        type="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        placeholder={`${itemCount} üründe ara…`}
+        data-search-input
+      />
+
+      <button type="button" class="menu-search__clear" data-search-clear hidden>
+        <span class="sr-only">Aramayı temizle</span>
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m6 6 8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    {/* Ok düğmeleri yalnız ray GERÇEKTEN taştığında görünür; script
+        her iki uçta da tek tek gizler. Taşma yoksa hiç çıkmazlar. */}
+    <div class="menu-rail-wrap" data-rail-wrap>
+      <button type="button" class="menu-rail__arrow menu-rail__arrow--prev" data-rail-prev hidden>
+        <span class="sr-only">Önceki başlıklar</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <nav class="menu-rail" aria-label="Menü başlıkları" data-rail>
+        {
+          groups.map((entry, i) => (
+            <a
+              href={`#grup-${entry.group.id}`}
+              class="menu-chip"
+              data-chip={entry.group.id}
+              aria-current={i === 0 ? 'true' : 'false'}
+            >
+              {entry.group.name}
+            </a>
+          ))
+        }
+      </nav>
+
+      <button type="button" class="menu-rail__arrow menu-rail__arrow--next" data-rail-next hidden>
+        <span class="sr-only">Sonraki başlıklar</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+---
+/* ============================================================
+   MENÜ YÜZEYİ LAYOUT'U  —  /menu
+   ------------------------------------------------------------
+   Font ve stil import'ları BURADA. Astro bu CSS'i yalnız bu
+   layout'u kullanan sayfalara bağlar → /menu HTML'inde Fraunces'a
+   ait hiçbir <link> veya @font-face bulunmaz.
+
+   Doğrulama:  grep -i fraunces dist/menu/index.html  → 0 sonuç
+   ============================================================ */
+
+// Oswald (başlık, condensed) + Inter (gövde).
+// index.css tüm subset'leri unicode-range ile ayırır; tarayıcı Türkçe
+// sayfada YALNIZ latin + latin-ext woff2 indirir. Kiril/Vietnamca
+// @font-face satırları CSS'te kalır ama sıfır font byte'ı maliyeti var.
+// İKİSİ de zorunlu: İ Ğ ğ Ş ş yalnız latin-ext'te, ı ç ö ü yalnız latin'de.
+import '@fontsource-variable/oswald';
+import '@fontsource-variable/inter';
+
+import '../styles/menu.css';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path} surface="menu">
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>

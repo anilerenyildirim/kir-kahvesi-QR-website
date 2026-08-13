@@ -1,0 +1,37 @@
+---
+import { site } from '../../data/site';
+
+// TEYİT: Profil URL'leri kullanıcı adından kuruldu, tıklanarak doğrulanmadı.
+const socials = [
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'Facebook', href: site.social.facebook },
+  { label: 'X', href: site.social.x },
+];
+---
+
+<footer class="site-footer">
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <div class="flex flex-col items-center gap-6 text-center">
+      <p class="font-site-display text-2xl text-site-wood">Kır Kahvesi</p>
+
+      <p class="max-w-md text-[0.9375rem] leading-relaxed text-site-muted">
+        {site.address.full}
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        {socials.map((s) => <a href={s.href} target="_blank" rel="noopener" class="site-link">{s.label}</a>)}
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/menu" class="site-btn site-btn--solid">Menüyü Aç</a>
+        <a href={`tel:${site.phone.reservationE164}`} class="site-btn site-btn--ghost">
+          {site.phone.reservation}
+        </a>
+      </div>
+
+      <p class="mt-2 text-[0.8125rem] text-site-muted">
+        © {new Date().getFullYear()} {site.name}
+      </p>
+    </div>
+  </div>
+</footer>

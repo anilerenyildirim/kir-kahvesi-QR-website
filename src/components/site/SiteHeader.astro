@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../../assets/logo-wordmark.webp';
+import { site } from '../../data/site';
+---
+
+<header class="site-header">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3">
+    <a href="/" class="site-logo" aria-label={site.name}>
+      {/* Logo beyaz zeminli; mix-blend-mode: multiply krem zeminde beyazı
+          eritir, kahverengi mürekkep kalır. Otomatik arka plan silme YOK.
+          Efektif çözünürlük düşük → 168px'in üstüne çıkarılmaz. */}
+      <Image src={wordmark} alt="Kır Kahvesi Cafe & Restaurant" width={168} height={62} loading="eager" />
+    </a>
+
+    <nav class="flex items-center gap-1.5">
+      <a href="/menu" class="site-btn site-btn--ghost">Menü</a>
+      <a href={`tel:${site.phone.reservationE164}`} class="site-btn site-btn--solid">Rezervasyon</a>
+    </nav>
+  </div>
+</header>

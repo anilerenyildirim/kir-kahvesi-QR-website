@@ -1,0 +1,28 @@
+---
+import type { VisibleGroup } from '../../types/menu';
+import CategoryBlock from './CategoryBlock.astro';
+
+interface Props {
+  entry: VisibleGroup;
+}
+
+const { entry } = Astro.props;
+---
+
+<section
+  id={`grup-${entry.group.id}`}
+  class="menu-group"
+  data-group={entry.group.id}
+  data-group-name={entry.group.name}
+>
+  {/* Basılı menünün büyük turuncu bandı — hafif eğik uç, düz dikdörtgen değil */}
+  <h2 class="menu-band">{entry.group.name}</h2>
+
+  <div class="mt-6 space-y-8">
+    {
+      entry.categories.map((category) => (
+        <CategoryBlock category={category} groupName={entry.group.name} />
+      ))
+    }
+  </div>
+</section>

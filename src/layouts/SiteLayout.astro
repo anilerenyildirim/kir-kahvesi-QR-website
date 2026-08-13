@@ -1,0 +1,29 @@
+---
+/* ============================================================
+   SİTE YÜZEYİ LAYOUT'U  —  /
+   ------------------------------------------------------------
+   Fraunces yalnız burada import edilir; /menu bu dosyayı hiç
+   kullanmadığı için serif font o sayfaya asla ulaşmaz.
+   ============================================================ */
+
+// Fraunces (sıcak serif başlık) + Inter (gövde).
+// latin + latin-ext ikisi de gerekli (Türkçe).
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+
+import '../styles/site.css';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path} surface="site">
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>

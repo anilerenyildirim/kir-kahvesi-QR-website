@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import Hero from '../components/site/Hero.astro';
+import Story from '../components/site/Story.astro';
+import Highlights from '../components/site/Highlights.astro';
+import GroupBooking from '../components/site/GroupBooking.astro';
+import Location from '../components/site/Location.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import JsonLdRestaurant from '../components/seo/JsonLdRestaurant.astro';
+import { site } from '../data/site';
+---
+
+<SiteLayout title={site.seo.siteTitle} description={site.seo.siteDescription} path="/">
+  <JsonLdRestaurant slot="head" />
+  <div class="site-grain">
+    <SiteHeader />
+    <main>
+      <Hero />
+      <Story />
+      <Highlights />
+      <GroupBooking />
+      <Location />
+    </main>
+    <SiteFooter />
+  </div>
+
+  <script>
+    import '../scripts/reveal';
+  </script>
+</SiteLayout>

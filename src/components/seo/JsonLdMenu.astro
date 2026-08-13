@@ -1,0 +1,44 @@
+---
+import { site } from '../../data/site';
+import { getVisibleMenu } from '../../types/menu';
+
+const groups = getVisibleMenu();
+const abs = (path: string) => new URL(path, Astro.site).href;
+
+/* Grup katmanı sayesinde şema doğal olarak iç içe:
+   Menu → MenuSection (ana başlık) → MenuSection (kategori) → MenuItem */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `${site.name} Menüsü`,
+  url: abs('/menu'),
+  inLanguage: 'tr-TR',
+  hasMenuSection: groups.map((entry) => ({
+    '@type': 'MenuSection',
+    name: entry.group.name,
+    hasMenuSection: entry.categories.map((category) => ({
+      '@type': 'MenuSection',
+      name: category.name,
+      ...(category.note ? { description: category.note } : {}),
+      hasMenuItem: category.items.map((item) => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        ...(item.description ? { description: item.description } : {}),
+        // Fiyatı olmayan üründe `offers` HİÇ yazılmaz — 0 TL gösterilmez.
+        ...(item.price !== null
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: item.price,
+                priceCurrency: 'TRY',
+              },
+            }
+          : {}),
+      })),
+    })),
+  })),
+};
+---
+
+{/* Boşluksuz serialize — /menu HTML'ini gereksiz şişirmemek için. */}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

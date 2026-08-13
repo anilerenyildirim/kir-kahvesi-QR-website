@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { site } from '../data/site';
+---
+
+<SiteLayout
+  title={`Sayfa bulunamadı | ${site.shortName}`}
+  description="Aradığınız sayfa bulunamadı."
+  path="/404"
+>
+  <div class="site-grain">
+    <SiteHeader />
+
+    <main class="site-section">
+      <div class="mx-auto max-w-xl px-5 text-center">
+        <p class="site-eyebrow">404</p>
+        <h1 class="site-h2 mt-3">Bu sayfayı bulamadık</h1>
+        <p class="mt-4 text-site-muted">
+          Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="/menu" class="site-btn site-btn--solid site-btn--lg">Menüyü Aç</a>
+          <a href="/" class="site-btn site-btn--ghost site-btn--lg">Ana sayfa</a>
+        </div>
+      </div>
+    </main>
+
+    <SiteFooter />
+  </div>
+</SiteLayout>

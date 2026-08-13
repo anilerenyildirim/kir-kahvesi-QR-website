@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Dahili çalışma notları — repo'ya girmez, teyit edilmemiş müşteri verisi içerir.
+DURUM.md
+DEVAM-PROMPT.md

@@ -1,0 +1,47 @@
+---
+import type { MenuCategory } from '../../types/menu';
+import MenuItemRow from './MenuItemRow.astro';
+
+interface Props {
+  category: MenuCategory;
+  groupName: string;
+}
+
+const { category, groupName } = Astro.props;
+---
+
+<section id={category.id} class="menu-cat" data-category={category.id} data-cat-name={category.name}>
+  <h3 class="menu-cat__title">{category.name}</h3>
+
+  {
+    /* Kategori başlık fotoğrafı — panel R2 URL'i yazınca görünür.
+       `null` ise blok HİÇ render edilmez, boş yer tutmaz.
+
+       astro:assets KULLANILMIYOR: URL uzak ve panel tarafından
+       değiştirilebilir, build zamanında bilinmiyor. Bunun yerine
+       düz <img> + sabit en-boy oranı → CLS yok.
+
+       ⚠ R2 host'u public/_headers içindeki CSP `img-src`'ye eklenmeli. */
+    category.image && (
+      <img
+        class="menu-cat__photo"
+        src={category.image}
+        alt={`${category.name} — Kır Kahvesi`}
+        loading="lazy"
+        decoding="async"
+        width="640"
+        height="360"
+      />
+    )
+  }
+
+  {category.note && <p class="menu-cat__note">{category.note}</p>}
+
+  <ul class="menu-cat__list">
+    {
+      category.items.map((item) => (
+        <MenuItemRow item={item} categoryName={category.name} groupName={groupName} />
+      ))
+    }
+  </ul>
+</section>

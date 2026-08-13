@@ -1,0 +1,69 @@
+---
+import { Picture } from 'astro:assets';
+import kahvalti from '../../assets/kahvalti.webp';
+import yemek from '../../assets/yemek.webp';
+import tatli from '../../assets/tatli.webp';
+
+const cards = [
+  {
+    image: kahvalti,
+    alt: 'Ahşap masada serpme kahvaltı; menemen ve sahanda yumurta, arkada park',
+    title: 'Serpme Kahvaltı',
+    text: 'Kişi başı 30 çeşit; peynirler, kaymak, ev reçelleri, sıcaklar ve termos çay. Minimum 2 kişilik.',
+    href: '/menu#kahvalti-tabaklari',
+    cta: 'Kahvaltıyı gör',
+  },
+  {
+    image: yemek,
+    alt: 'Kır köftesi tabağı; pilav, patates ve çorba ile, arkada yeşillik',
+    title: 'Izgara & Ana Yemek',
+    text: 'Kır Köftesi Special, şişler, bonfile ve tava yemekleri. Etler yerli besi süt danası.',
+    href: '/menu#izgaralar',
+    cta: 'Ana yemekleri gör',
+  },
+  {
+    image: tatli,
+    alt: 'Kavanozda çilekli magnolia ve yanında demli çay, park manzarasında',
+    title: 'Tatlı & Kahve',
+    text: 'Magnolia, San Sebastian, trileçe ve profiterol; yanında Türk kahvesi ya da latte.',
+    href: '/menu#tatlilar-pastalar',
+    cta: 'Tatlıları gör',
+  },
+];
+---
+
+<section class="site-section site-section--alt" data-reveal>
+  <div class="mx-auto max-w-6xl px-5">
+    <p class="site-eyebrow text-center">Öne çıkanlar</p>
+    <h2 class="site-h2 mt-3 text-center">Masada ne var?</h2>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        cards.map((card) => (
+          <article class="site-card">
+            <div class="site-card__frame">
+              <Picture
+                src={card.image}
+                formats={['avif', 'webp']}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 768px) 33vw, 92vw"
+                alt={card.alt}
+                class="site-card__img"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="site-card__title">{card.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-site-muted">{card.text}</p>
+              <a href={card.href} class="site-link mt-4 inline-flex">
+                {card.cta}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import { site } from '../../data/site';
+---
+
+<section id="konum" class="site-section site-section--alt" data-reveal>
+  <div class="mx-auto max-w-4xl px-5">
+    <p class="site-eyebrow">Konum</p>
+    <h2 class="site-h2 mt-3">Büyük Atatürk Parkı, Mimaroba</h2>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      <div class="site-info">
+        <h3 class="site-info__label">Adres</h3>
+        <p class="mt-1.5 leading-relaxed text-site-ink">{site.address.full}</p>
+        {/* Google Maps iframe yerine dış link: üçüncü taraf JS yok,
+            Performance ve CSP bozulmuyor. Place ID uydurulmadı,
+            arama URL'i adres metninden kuruldu. */}
+        <a href={site.seo.mapsUrl} target="_blank" rel="noopener" class="site-link mt-3 inline-flex">
+          Yol tarifi al
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="site-info">
+        <h3 class="site-info__label">İletişim</h3>
+        <p class="mt-1.5">
+          <a href={`tel:${site.phone.mainE164}`} class="text-site-ink">{site.phone.main}</a>
+        </p>
+        <p class="mt-1">
+          <span class="text-site-muted">Rezervasyon:</span>
+          <a href={`tel:${site.phone.reservationE164}`} class="text-site-ink">{site.phone.reservation}</a>
+        </p>
+
+        {
+          /* TEYİT: Çalışma saatleri bilinmiyor (Google'da yalnız kapanış 02:00).
+             site.hours null olduğu sürece bu blok HİÇ render edilmez —
+             placeholder yazılmaz, uydurulmaz. */
+          site.hours && <p class="mt-3 text-site-muted">{site.hours}</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

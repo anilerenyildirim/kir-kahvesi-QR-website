@@ -1,0 +1,36 @@
+---
+import type { VisibleGroup } from '../../types/menu';
+
+interface Props {
+  groups: VisibleGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+{/* İçindekiler — 7 grup kartı, her biri alt kategorilerini listeler.
+    Arama aktifken script bunu gizler. */}
+<section class="menu-index" data-index aria-labelledby="icindekiler">
+  <h2 id="icindekiler" class="menu-index__title">İçindekiler</h2>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    {
+      groups.map((entry) => (
+        <div class="menu-index__card">
+          <a href={`#grup-${entry.group.id}`} class="menu-index__group">
+            {entry.group.name}
+          </a>
+          <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            {entry.categories.map((category) => (
+              <li>
+                <a href={`#${category.id}`} class="menu-index__cat">
+                  {category.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
